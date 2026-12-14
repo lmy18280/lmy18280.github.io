@@ -1,0 +1,616 @@
+/* =========================================================================
+   夜间玻璃 — 全站共享主题（index.html / blog.html / 404.html）
+   玻璃本身无色，只借用背景的光。深色跟随 html.dark（与站内主题脚本一致）。
+   ========================================================================= */
+
+:root {
+    color-scheme: light;
+
+    --ng-font: 'Inter', 'SF Pro Display', 'SF Pro Text', system-ui, -apple-system, 'Segoe UI',
+               'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    --ng-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* 浅色：玻璃改为借白光 */
+    --ng-page: #eef2f9;
+    --ng-text: #0b1a2e;
+    --ng-muted: #41577a;
+    --ng-dim: rgba(35, 55, 85, 0.72);
+
+    --ng-accent-fill: #e4b863;
+    --ng-accent-ink: #2a1e05;
+    --ng-accent-text: #8a6313;
+
+    --ng-glass-fill: rgba(255, 255, 255, 0.55);
+    --ng-glass-fill-hover: rgba(255, 255, 255, 0.78);
+    --ng-glass-border: rgba(255, 255, 255, 0.92);
+    --ng-glass-border-hover: #ffffff;
+    --ng-glass-shadow: 0 16px 40px rgba(26, 44, 74, 0.12),
+                       inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                       inset 0 -1px 0 rgba(26, 44, 74, 0.06);
+    --ng-glass-shadow-hover: 0 24px 64px rgba(26, 44, 74, 0.18),
+                             inset 0 1px 0 #ffffff,
+                             inset 0 -1px 0 rgba(26, 44, 74, 0.06);
+
+    --ng-nav-bg: rgba(255, 255, 255, 0.58);
+    --ng-nav-bg-scrolled: rgba(255, 255, 255, 0.80);
+    --ng-nav-border: rgba(16, 37, 64, 0.10);
+    --ng-menu-bg: rgba(255, 255, 255, 0.86);
+    --ng-panel-bg: rgba(255, 255, 255, 0.94);
+
+    --ng-line: rgba(16, 37, 64, 0.10);
+    --ng-line-strong: rgba(16, 37, 64, 0.16);
+    --ng-tile-bg: rgba(16, 37, 64, 0.05);
+    --ng-tile-bg-hover: rgba(16, 37, 64, 0.09);
+    --ng-chip-bg: rgba(16, 37, 64, 0.07);
+
+    --ng-footer-bg: rgba(255, 255, 255, 0.50);
+    --ng-footer-border: rgba(16, 37, 64, 0.10);
+    --ng-dot-ring: rgba(255, 255, 255, 0.95);
+    --ng-scroll-thumb: rgba(65, 87, 122, 0.35);
+
+    --ng-hero-overlay: linear-gradient(to bottom,
+                        rgba(238, 242, 249, 0.55),
+                        rgba(238, 242, 249, 0) 42%,
+                        var(--ng-page));
+    --ng-ambient:
+        radial-gradient(760px 620px at 8% -6%, rgba(51, 81, 122, 0.22), transparent 68%),
+        radial-gradient(680px 520px at 96% 8%, rgba(228, 184, 99, 0.22), transparent 66%),
+        radial-gradient(900px 700px at 62% 108%, rgba(46, 74, 116, 0.18), transparent 70%);
+    --ng-vignette: radial-gradient(1100px 700px at 50% 30%,
+                    transparent 30%, rgba(238, 242, 249, 0.80) 100%);
+}
+
+html.dark {
+    color-scheme: dark;
+
+    --ng-page: #0b1322;
+    --ng-text: #ffffff;
+    --ng-muted: #7c9cc4;
+    --ng-dim: rgba(124, 156, 196, 0.72);
+
+    --ng-accent-fill: #e4b863;
+    --ng-accent-ink: #060a13;
+    --ng-accent-text: #e4b863;
+
+    --ng-glass-fill: rgba(255, 255, 255, 0.08);
+    --ng-glass-fill-hover: rgba(255, 255, 255, 0.14);
+    --ng-glass-border: rgba(255, 255, 255, 0.15);
+    --ng-glass-border-hover: rgba(255, 255, 255, 0.30);
+    --ng-glass-shadow: 0 16px 40px rgba(3, 7, 18, 0.5),
+                       inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                       inset 0 -1px 0 rgba(2, 6, 16, 0.35);
+    --ng-glass-shadow-hover: 0 24px 64px rgba(3, 7, 18, 0.6),
+                             inset 0 1px 0 rgba(255, 255, 255, 0.32),
+                             inset 0 -1px 0 rgba(2, 6, 16, 0.35);
+
+    --ng-nav-bg: rgba(255, 255, 255, 0.04);
+    --ng-nav-bg-scrolled: rgba(255, 255, 255, 0.08);
+    --ng-nav-border: rgba(255, 255, 255, 0.10);
+    --ng-menu-bg: rgba(11, 19, 34, 0.62);
+    --ng-panel-bg: rgba(13, 21, 36, 0.86);
+
+    --ng-line: rgba(255, 255, 255, 0.08);
+    --ng-line-strong: rgba(255, 255, 255, 0.12);
+    --ng-tile-bg: rgba(255, 255, 255, 0.04);
+    --ng-tile-bg-hover: rgba(255, 255, 255, 0.07);
+    --ng-chip-bg: rgba(255, 255, 255, 0.07);
+
+    --ng-footer-bg: rgba(6, 10, 19, 0.72);
+    --ng-footer-border: rgba(255, 255, 255, 0.08);
+    --ng-dot-ring: rgba(255, 255, 255, 0.28);
+    --ng-scroll-thumb: rgba(124, 156, 196, 0.38);
+
+    --ng-hero-overlay: linear-gradient(to bottom,
+                        rgba(6, 10, 19, 0.45),
+                        rgba(6, 10, 19, 0) 40%,
+                        var(--ng-page));
+    --ng-ambient:
+        radial-gradient(760px 620px at 8% -6%, rgba(51, 81, 122, 0.55), transparent 68%),
+        radial-gradient(680px 520px at 96% 8%, rgba(228, 184, 99, 0.13), transparent 66%),
+        radial-gradient(900px 700px at 62% 108%, rgba(46, 74, 116, 0.42), transparent 70%);
+    --ng-vignette: radial-gradient(1100px 700px at 50% 30%,
+                    transparent 30%, rgba(6, 10, 19, 0.55) 100%);
+}
+
+/* ---------------------------------------------------------------- 基础层 */
+html {
+    background-color: var(--ng-page);
+}
+
+body,
+html.dark body {
+    font-family: var(--ng-font) !important;
+    color: var(--ng-text) !important;
+    background-color: var(--ng-page) !important;
+    background-image: var(--ng-ambient), var(--ng-vignette) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background-color: rgba(228, 184, 99, 0.28) !important;
+    color: var(--ng-text) !important;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--ng-accent-fill) !important;
+    outline-offset: 3px !important;
+}
+
+/* 区块不再自带底色，让背景光斑透上来 */
+section.bg-white,
+section.bg-gray-50,
+section.bg-gray-100,
+html.dark section.bg-white,
+html.dark section.bg-gray-50 {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* ---------------------------------------------------------------- 文本色 */
+.text-dark,
+html.dark .text-dark,
+html.dark #navbar .text-dark,
+html.dark #home .text-dark {
+    color: var(--ng-text) !important;
+}
+
+.text-gray-800,
+.text-gray-700,
+html.dark .text-gray-700,
+html.dark .text-gray-800 {
+    color: var(--ng-text) !important;
+}
+
+.text-gray-600,
+.text-gray-500,
+html.dark .text-gray-500,
+html.dark .text-gray-600 {
+    color: var(--ng-muted) !important;
+}
+
+.text-gray-400,
+html.dark .text-gray-400 {
+    color: var(--ng-dim) !important;
+}
+
+.text-primary,
+.hover\:text-primary:hover,
+html.dark .text-primary {
+    color: var(--ng-accent-text) !important;
+}
+
+.text-secondary,
+html.dark .text-secondary {
+    color: var(--ng-accent-text) !important;
+}
+
+/* 唯一强调色：香槟金 */
+.bg-primary,
+.bg-secondary,
+.hover\:bg-primary:hover,
+html.dark .bg-primary,
+html.dark .bg-secondary {
+    background-color: var(--ng-accent-fill) !important;
+    color: var(--ng-accent-ink) !important;
+}
+
+.bg-dark,
+html.dark .bg-dark {
+    background-color: var(--ng-tile-bg) !important;
+    color: var(--ng-muted) !important;
+    border: 1px solid var(--ng-line) !important;
+}
+
+/* 旧配色收口：紫 / 蓝 / 绿一律并入玻璃与香槟 */
+.bg-purple-100,
+.text-purple-700,
+html.dark .bg-purple-100,
+html.dark .text-purple-700 {
+    background-color: rgba(228, 184, 99, 0.16) !important;
+    color: var(--ng-accent-text) !important;
+    border: 1px solid rgba(228, 184, 99, 0.30);
+}
+
+.bg-purple-500,
+.text-purple-500,
+html.dark .bg-purple-500,
+html.dark .text-purple-500 {
+    background-color: transparent !important;
+    color: var(--ng-accent-text) !important;
+}
+
+.hover\:bg-purple-50:hover,
+.hover\:bg-green-500:hover,
+.hover\:bg-blue-500:hover,
+.hover\:bg-red-500:hover,
+.hover\:bg-gray-100:hover,
+.hover\:bg-gray-300:hover,
+html.dark .hover\:bg-gray-300:hover {
+    background-color: var(--ng-tile-bg-hover) !important;
+    color: var(--ng-text) !important;
+}
+
+.hover\:border-purple-200:hover,
+.hover\:border-primary:hover {
+    border-color: var(--ng-glass-border-hover) !important;
+}
+
+.group:hover .group-hover\:text-purple-500 {
+    color: var(--ng-accent-text) !important;
+}
+
+/* ---------------------------------------------------------------- 导航栏 */
+#navbar,
+html.dark #navbar {
+    background-color: var(--ng-nav-bg) !important;
+    border: 1px solid var(--ng-nav-border) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--ng-glass-shadow) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+}
+
+#navbar.nav-scrolled,
+html.dark #navbar.nav-scrolled {
+    background-color: var(--ng-nav-bg-scrolled) !important;
+    box-shadow: var(--ng-glass-shadow-hover) !important;
+}
+
+#navbar a.text-2xl {
+    color: var(--ng-text) !important;
+    letter-spacing: -0.02em;
+}
+
+#navbar .nav-link {
+    color: var(--ng-muted) !important;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+#navbar .nav-link:hover,
+#navbar .nav-link.active-nav {
+    color: var(--ng-text) !important;
+}
+
+#navbar .nav-link::after {
+    background-color: var(--ng-accent-fill) !important;
+    height: 1px !important;
+    bottom: -6px !important;
+}
+
+#navbar .study-nav-link,
+#navbar .study-nav-link:hover {
+    color: var(--ng-accent-text) !important;
+}
+
+#navbar .study-nav-link::after {
+    background-color: var(--ng-accent-fill) !important;
+}
+
+#mobile-menu,
+html.dark #mobile-menu {
+    background-color: var(--ng-menu-bg) !important;
+    border: 1px solid var(--ng-glass-border) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--ng-glass-shadow-hover) !important;
+    -webkit-backdrop-filter: blur(40px) saturate(180%) !important;
+    backdrop-filter: blur(40px) saturate(180%) !important;
+}
+
+.mobile-nav-link {
+    color: var(--ng-muted) !important;
+}
+
+.mobile-nav-link:hover {
+    color: var(--ng-text) !important;
+}
+
+.theme-toggle,
+#menu-toggle {
+    color: var(--ng-muted) !important;
+    border-radius: 999px;
+}
+
+.theme-toggle:hover,
+#menu-toggle:hover {
+    background-color: var(--ng-tile-bg-hover) !important;
+    color: var(--ng-text) !important;
+}
+
+/* ---------------------------------------------------------------- 首屏 */
+#hero-overlay,
+html.dark #hero-overlay {
+    background-image: var(--ng-hero-overlay) !important;
+}
+
+#scroll-progress {
+    background-image: linear-gradient(90deg, rgba(228, 184, 99, 0.25), var(--ng-accent-fill)) !important;
+    box-shadow: 0 0 18px rgba(228, 184, 99, 0.45);
+}
+
+#back-to-top {
+    background-color: var(--ng-accent-fill) !important;
+    color: var(--ng-accent-ink) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 12px 32px rgba(228, 184, 99, 0.28) !important;
+}
+
+#back-to-top:hover {
+    background-color: var(--ng-accent-fill) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(228, 184, 99, 0.38) !important;
+}
+
+/* ---------------------------------------------------------------- 玻璃卡片 */
+.card-hover,
+#about .bg-gray-100.rounded-2xl,
+#about .bg-white.rounded-xl,
+html.dark .card-hover,
+html.dark #about .bg-gray-100.rounded-2xl,
+html.dark #about .bg-white.rounded-xl {
+    background-color: var(--ng-glass-fill) !important;
+    border: 1px solid var(--ng-glass-border) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--ng-glass-shadow) !important;
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    backdrop-filter: blur(40px) saturate(180%);
+    transition: background-color 0.5s var(--ng-ease),
+                border-color 0.5s var(--ng-ease),
+                box-shadow 0.5s var(--ng-ease),
+                transform 0.5s var(--ng-ease) !important;
+}
+
+.card-hover:hover,
+#about .bg-gray-100.rounded-2xl:hover,
+html.dark .card-hover:hover {
+    background-color: var(--ng-glass-fill-hover) !important;
+    border-color: var(--ng-glass-border-hover) !important;
+    box-shadow: var(--ng-glass-shadow-hover) !important;
+    transform: translateY(-2px) !important;
+}
+
+a.card-hover:hover,
+a.card-hover:hover span {
+    color: var(--ng-text) !important;
+}
+
+/* 卡片内部的小块（歌曲条目等） */
+.bg-white.rounded-lg,
+.bg-gray-100,
+html.dark .bg-white.rounded-lg,
+html.dark .bg-gray-100 {
+    background-color: var(--ng-tile-bg) !important;
+    border-color: var(--ng-line) !important;
+}
+
+.border-gray-100,
+.border-gray-200,
+.border-gray-800,
+html.dark .border-gray-100,
+html.dark .border-gray-200 {
+    border-color: var(--ng-line) !important;
+}
+
+.bg-gray-200,
+html.dark .bg-gray-200 {
+    background-color: var(--ng-chip-bg) !important;
+    border: 1px solid var(--ng-line);
+}
+
+/* 时间轴 */
+#about .bg-gradient-to-b {
+    background-image: linear-gradient(to bottom, var(--ng-line), var(--ng-line-strong), var(--ng-line)) !important;
+}
+
+#about .bg-gradient-to-br {
+    background-image: linear-gradient(to bottom right, var(--ng-accent-fill), rgba(228, 184, 99, 0.35)) !important;
+    box-shadow: 0 0 24px rgba(228, 184, 99, 0.35) !important;
+}
+
+#about .border-white {
+    border-color: var(--ng-dot-ring) !important;
+}
+
+/* 按钮：香槟金 CTA */
+a.bg-primary,
+button.bg-primary,
+a.bg-secondary,
+button.bg-secondary {
+    transition: transform 0.5s var(--ng-ease), box-shadow 0.5s var(--ng-ease),
+                background-color 0.5s var(--ng-ease) !important;
+}
+
+a.bg-primary:hover,
+button.bg-primary:hover,
+a.bg-secondary:hover,
+button.bg-secondary:hover {
+    background-color: var(--ng-accent-fill) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 32px rgba(228, 184, 99, 0.32) !important;
+}
+
+/* blog.html 返回按钮 */
+#back-to-home {
+    background-color: var(--ng-glass-fill) !important;
+    border: 1px solid var(--ng-glass-border) !important;
+    color: var(--ng-muted) !important;
+    border-radius: 999px !important;
+    box-shadow: var(--ng-glass-shadow) !important;
+    transition: background-color 0.5s var(--ng-ease), color 0.5s var(--ng-ease) !important;
+}
+
+#back-to-home:hover {
+    background-color: var(--ng-glass-fill-hover) !important;
+    color: var(--ng-text) !important;
+}
+
+/* 弹窗滚动条：细条 + 透明轨道，透出玻璃背景 */
+#article-modal > div.relative,
+#project-modal > div.relative {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ng-scroll-thumb) transparent;
+    overscroll-behavior: contain;
+}
+
+/* ---------------------------------------------------------------- 模态框 */
+#article-modal .bg-white,
+#project-modal .bg-white,
+html.dark #article-modal .bg-white,
+html.dark #project-modal .bg-white {
+    background-color: var(--ng-panel-bg) !important;
+    border: 1px solid var(--ng-glass-border) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--ng-glass-shadow-hover) !important;
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    backdrop-filter: blur(40px) saturate(180%);
+}
+
+#article-modal-overlay,
+#modal-overlay,
+#image-modal > div.absolute {
+    background-color: rgba(6, 10, 19, 0.66) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+#article-modal button,
+#project-modal button {
+    color: var(--ng-muted) !important;
+}
+
+#article-modal button:hover,
+#project-modal button:hover {
+    color: var(--ng-accent-text) !important;
+}
+
+#modal-image {
+    border-radius: 24px !important;
+    box-shadow: var(--ng-glass-shadow-hover) !important;
+}
+
+/* ---------------------------------------------------------------- 文章正文 */
+.article-content,
+html.dark .article-content {
+    color: var(--ng-muted) !important;
+}
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6,
+.article-content strong,
+html.dark .article-content h1,
+html.dark .article-content h2,
+html.dark .article-content h3,
+html.dark .article-content h4,
+html.dark .article-content strong {
+    color: var(--ng-text) !important;
+}
+
+.article-content h1,
+html.dark .article-content h1 {
+    border-bottom-color: var(--ng-line) !important;
+}
+
+.article-content h2::before {
+    background: linear-gradient(180deg, var(--ng-accent-fill), rgba(228, 184, 99, 0.45)) !important;
+}
+
+.article-content a,
+.article-content a:hover {
+    color: var(--ng-accent-text) !important;
+}
+
+.article-content code,
+html.dark .article-content code {
+    background-color: var(--ng-tile-bg) !important;
+    color: var(--ng-text) !important;
+    border: 1px solid var(--ng-line);
+}
+
+.article-content pre,
+html.dark .article-content pre {
+    background-color: rgba(6, 10, 19, 0.72) !important;
+    border: 1px solid var(--ng-line-strong) !important;
+    border-radius: 16px !important;
+}
+
+.article-content blockquote,
+html.dark .article-content blockquote {
+    background-color: var(--ng-tile-bg) !important;
+    border-left-color: var(--ng-accent-fill) !important;
+    color: var(--ng-muted) !important;
+    border-radius: 12px;
+}
+
+.article-content hr {
+    border-top-color: var(--ng-line) !important;
+}
+
+.article-content th,
+.article-content td,
+html.dark .article-content th,
+html.dark .article-content td {
+    border-color: var(--ng-line) !important;
+    color: var(--ng-muted);
+}
+
+.article-content th,
+html.dark .article-content th {
+    background-color: var(--ng-tile-bg) !important;
+    color: var(--ng-text) !important;
+}
+
+.article-content img {
+    border-radius: 16px !important;
+    box-shadow: 0 8px 28px rgba(3, 7, 18, 0.28) !important;
+}
+
+/* ---------------------------------------------------------------- 页脚 */
+footer.bg-dark,
+html.dark footer.bg-dark {
+    background-color: var(--ng-footer-bg) !important;
+    border-top: 1px solid var(--ng-footer-border) !important;
+    color: var(--ng-muted) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+}
+
+footer .text-white,
+footer .text-white:hover,
+footer h3 {
+    color: var(--ng-text) !important;
+}
+
+footer a,
+footer p,
+footer span {
+    color: var(--ng-muted) !important;
+}
+
+footer a:hover {
+    color: var(--ng-accent-text) !important;
+}
+
+/* ---------------------------------------------------------------- 其它细节 */
+img {
+    -webkit-user-drag: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

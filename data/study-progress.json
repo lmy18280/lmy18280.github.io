@@ -8,7 +8,7 @@
     {
       "id": 1,
       "name": "大三上 · 高数与数据结构筑基期",
-      "short": "筑基期",
+      "short": "Pre",
       "startWeek": 1,
       "endWeek": 20,
       "startDate": "2026-10-15",
@@ -18,7 +18,7 @@
     {
       "id": 2,
       "name": "大三下 · 线代与 408 全科一轮通关期",
-      "short": "一轮通关期",
+      "short": "一轮",
       "startWeek": 21,
       "endWeek": 37,
       "startDate": "2027-03-01",
@@ -28,7 +28,7 @@
     {
       "id": 3,
       "name": "暑期黄金强化突击期",
-      "short": "黄金强化期",
+      "short": "强化",
       "startWeek": 38,
       "endWeek": 46,
       "startDate": "2027-06-28",
@@ -38,7 +38,7 @@
     {
       "id": 4,
       "name": "大四上 · 历年真题实战与报名期",
-      "short": "真题实战期",
+      "short": "二轮",
       "startWeek": 47,
       "endWeek": 56,
       "startDate": "2027-08-30",
@@ -48,7 +48,7 @@
     {
       "id": 5,
       "name": "考前全真模考与巅峰冲刺期",
-      "short": "巅峰冲刺期",
+      "short": "冲刺期",
       "startWeek": 57,
       "endWeek": 62,
       "startDate": "2027-11-08",

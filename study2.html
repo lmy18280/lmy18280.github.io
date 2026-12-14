@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Craig 的考研学习进度">
+    <meta name="author" content="Craig">
+    <meta name="theme-color" content="#0b1322" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" href="/imgs/favicon.png">
+    <title>学习进度 | Craig</title>
+
+    <style>
+        /* =========================================================
+           夜间玻璃 — 设计令牌
+           玻璃本身无色，只借用背景的光；深浅色跟随设备偏好
+           ========================================================= */
+        :root {
+            color-scheme: dark;
+
+            --font-sans: 'Inter', 'SF Pro Display', 'SF Pro Text', system-ui, -apple-system, 'Segoe UI',
+                         'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+
+            --text-display: clamp(38px, 5.4vw, 64px);
+            --text-heading: clamp(28px, 3.2vw, 40px);
+            --text-subheading: 24px;
+            --text-body-lg: 16px;
+            --text-body: 14px;
+            --text-label: 12px;
+
+            --radius-cards: 24px;
+            --radius-pills: 999px;
+
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+            /* 深色（默认） */
+            --page: #0b1322;
+            --text: #ffffff;
+            --muted: #7c9cc4;
+            --dim: rgba(124, 156, 196, 0.72);
+            --accent: #e4b863;
+            --accent-ink: #060a13;
+            --accent-text: #e4b863;
+
+            --surface-1: rgba(255, 255, 255, 0.04);
+            --surface-2: rgba(255, 255, 255, 0.05);
+            --surface-3: rgba(255, 255, 255, 0.07);
+            --hover-fill: rgba(255, 255, 255, 0.06);
+
+            --glass-fill: rgba(255, 255, 255, 0.08);
+            --glass-fill-hover: rgba(255, 255, 255, 0.14);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-border-hover: rgba(255, 255, 255, 0.30);
+
+            --line: rgba(255, 255, 255, 0.08);
+            --border-soft: rgba(255, 255, 255, 0.10);
+            --border-mid: rgba(255, 255, 255, 0.18);
+            --border-strong: rgba(255, 255, 255, 0.30);
+
+            --glass-shadow: 0 16px 40px rgba(3, 7, 18, 0.5),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                            inset 0 -1px 0 rgba(2, 6, 16, 0.35);
+            --glass-shadow-hover: 0 24px 64px rgba(3, 7, 18, 0.6),
+                                  inset 0 1px 0 rgba(255, 255, 255, 0.32),
+                                  inset 0 -1px 0 rgba(2, 6, 16, 0.35);
+            --tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            --cell-shadow: 0 8px 20px rgba(3, 7, 18, 0.5);
+
+            --track-bg: rgba(255, 255, 255, 0.07);
+            --track-shadow: inset 0 1px 2px rgba(2, 6, 16, 0.5);
+            --bar-1: rgba(124, 156, 196, 0.55);
+            --bar-2: rgba(124, 156, 196, 0.95);
+            --bar-gold-1: rgba(228, 184, 99, 0.50);
+            --bar-gold-2: #e4b863;
+
+            --cell-bg: rgba(255, 255, 255, 0.04);
+            --cell-border: rgba(255, 255, 255, 0.08);
+            --cell-text: rgba(124, 156, 196, 0.80);
+            --cell-done-bg: rgba(124, 156, 196, 0.30);
+            --cell-done-border: rgba(124, 156, 196, 0.50);
+            --cell-done-text: #e6eefa;
+            --cell-selected-ring: #ffffff;
+
+            --nav-bg: rgba(255, 255, 255, 0.04);
+            --nav-bg-scrolled: rgba(255, 255, 255, 0.08);
+            --nav-border: rgba(255, 255, 255, 0.10);
+            --menu-bg: rgba(11, 19, 34, 0.62);
+            --footer-bg: rgba(6, 10, 19, 0.72);
+
+            --tip-bg: rgba(6, 10, 19, 0.92);
+            --tip-border: rgba(255, 255, 255, 0.18);
+            --tip-text: #ffffff;
+
+            --chart-current: #e4b863;
+            --chart-grid: rgba(255, 255, 255, 0.08);
+            --chart-axis: rgba(124, 156, 196, 0.65);
+            --chart-area-from: rgba(124, 156, 196, 0.32);
+            --chart-area-to: rgba(124, 156, 196, 0);
+            --chart-line: rgba(160, 189, 224, 0.95);
+
+            --ambient:
+                radial-gradient(760px 620px at 8% -6%, rgba(51, 81, 122, 0.55), transparent 68%),
+                radial-gradient(680px 520px at 96% 8%, rgba(228, 184, 99, 0.13), transparent 66%),
+                radial-gradient(900px 700px at 62% 108%, rgba(46, 74, 116, 0.42), transparent 70%);
+            --vignette: radial-gradient(1100px 700px at 50% 30%, transparent 30%, rgba(6, 10, 19, 0.55) 100%);
+        }
+
+        /* 浅色：玻璃改为借白光，强调色加深以保证对比度 */
+        @media (prefers-color-scheme: light) {
+            :root {
+                color-scheme: light;
+
+                --page: #eef2f9;
+                --text: #0b1a2e;
+                --muted: #41577a;
+                --dim: rgba(35, 55, 85, 0.72);
+                --accent: #e4b863;
+                --accent-ink: #2a1e05;
+                --accent-text: #8a6313;
+
+                --surface-1: rgba(255, 255, 255, 0.58);
+                --surface-2: rgba(255, 255, 255, 0.68);
+                --surface-3: rgba(255, 255, 255, 0.78);
+                --hover-fill: rgba(16, 37, 64, 0.05);
+
+                --glass-fill: rgba(255, 255, 255, 0.55);
+                --glass-fill-hover: rgba(255, 255, 255, 0.76);
+                --glass-border: rgba(255, 255, 255, 0.92);
+                --glass-border-hover: #ffffff;
+
+                --line: rgba(16, 37, 64, 0.10);
+                --border-soft: rgba(16, 37, 64, 0.10);
+                --border-mid: rgba(16, 37, 64, 0.18);
+                --border-strong: rgba(16, 37, 64, 0.30);
+
+                --glass-shadow: 0 16px 40px rgba(26, 44, 74, 0.12),
+                                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                                inset 0 -1px 0 rgba(26, 44, 74, 0.06);
+                --glass-shadow-hover: 0 24px 64px rgba(26, 44, 74, 0.18),
+                                      inset 0 1px 0 #ffffff,
+                                      inset 0 -1px 0 rgba(26, 44, 74, 0.06);
+                --tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                --cell-shadow: 0 8px 20px rgba(26, 44, 74, 0.18);
+
+                --track-bg: rgba(16, 37, 64, 0.09);
+                --track-shadow: inset 0 1px 2px rgba(26, 44, 74, 0.12);
+                --bar-1: rgba(65, 87, 122, 0.45);
+                --bar-2: rgba(51, 81, 122, 0.92);
+                --bar-gold-1: rgba(196, 148, 54, 0.45);
+                --bar-gold-2: #c1922f;
+
+                --cell-bg: rgba(16, 37, 64, 0.05);
+                --cell-border: rgba(16, 37, 64, 0.10);
+                --cell-text: rgba(35, 55, 85, 0.78);
+                --cell-done-bg: #44648f;
+                --cell-done-border: #33517a;
+                --cell-done-text: #ffffff;
+                --cell-selected-ring: #0b1a2e;
+
+                --nav-bg: rgba(255, 255, 255, 0.58);
+                --nav-bg-scrolled: rgba(255, 255, 255, 0.80);
+                --nav-border: rgba(16, 37, 64, 0.08);
+                --menu-bg: rgba(255, 255, 255, 0.86);
+                --footer-bg: rgba(255, 255, 255, 0.45);
+
+                --tip-bg: rgba(255, 255, 255, 0.96);
+                --tip-border: rgba(16, 37, 64, 0.12);
+                --tip-text: #0b1a2e;
+
+                --chart-current: #b8862c;
+                --chart-grid: rgba(16, 37, 64, 0.10);
+                --chart-axis: rgba(35, 55, 85, 0.62);
+                --chart-area-from: rgba(51, 81, 122, 0.22);
+                --chart-area-to: rgba(51, 81, 122, 0);
+                --chart-line: #33517a;
+
+                --ambient:
+                    radial-gradient(760px 620px at 8% -6%, rgba(51, 81, 122, 0.22), transparent 68%),
+                    radial-gradient(680px 520px at 96% 8%, rgba(228, 184, 99, 0.30), transparent 66%),
+                    radial-gradient(900px 700px at 62% 108%, rgba(120, 150, 190, 0.32), transparent 70%);
+                --vignette: radial-gradient(1100px 700px at 50% 30%, transparent 30%, rgba(233, 239, 248, 0.78) 100%);
+            }
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 104px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: var(--page);
+            color: var(--text);
+            font-family: var(--font-sans);
+            font-size: var(--text-body);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            overflow-x: hidden;
+            transition: background-color 500ms var(--ease), color 500ms var(--ease);
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; }
+
+        :focus-visible {
+            outline: 2px solid var(--accent-text);
+            outline-offset: 2px;
+            border-radius: 8px;
+        }
+
+        /* =========================================================
+           背景光斑：玻璃必须有东西可以模糊
+           ========================================================= */
+        .ambient {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: var(--ambient);
+        }
+        .ambient::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--vignette);
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* =========================================================
+           导航
+           ========================================================= */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            height: 72px;
+            background-color: var(--nav-bg);
+            border-bottom: 1px solid var(--nav-border);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            backdrop-filter: blur(20px) saturate(180%);
+            transition: background-color 500ms var(--ease), border-color 500ms var(--ease);
+        }
+        .nav.scrolled { background-color: var(--nav-bg-scrolled); }
+        .nav-inner {
+            max-width: 1280px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .brand {
+            font-size: var(--text-body-lg);
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+        .brand span { color: var(--accent-text); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        .nav-links a {
+            position: relative;
+            font-size: var(--text-body);
+            color: var(--muted);
+            transition: color 350ms var(--ease);
+            padding: 6px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 1px;
+            width: 0;
+            background-color: var(--text);
+            opacity: 0.6;
+            transition: width 500ms var(--ease);
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: var(--text); }
+        .nav-links a.active::after {
+            width: 100%;
+            background-color: var(--accent-text);
+            opacity: 1;
+        }
+
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: var(--radius-pills);
+            background-color: var(--accent);
+            color: var(--accent-ink);
+            font-size: var(--text-body);
+            font-weight: 500;
+            border: 0;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: opacity 500ms var(--ease), transform 500ms var(--ease), box-shadow 500ms var(--ease);
+        }
+        .cta:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 32px rgba(228, 184, 99, 0.25);
+        }
+        .cta svg { width: 16px; height: 16px; }
+
+        .menu-btn {
+            display: none;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: transparent;
+            border: 1px solid var(--border-soft);
+            cursor: pointer;
+        }
+        .menu-btn svg { width: 18px; height: 18px; }
+
+        /* 移动端菜单 */
+        .mobile-menu {
+            position: fixed;
+            z-index: 45;
+            left: 16px;
+            right: 16px;
+            top: 84px;
+            padding: 12px;
+            border-radius: var(--radius-cards);
+            background-color: var(--menu-bg);
+            border: 1px solid var(--glass-border);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            backdrop-filter: blur(40px) saturate(180%);
+            box-shadow: 0 24px 64px rgba(3, 7, 18, 0.35);
+        }
+        .mobile-menu[hidden] { display: none; }
+        .mobile-menu a {
+            display: block;
+            padding: 12px 14px;
+            border-radius: 14px;
+            color: var(--muted);
+            font-size: var(--text-body-lg);
+            transition: background-color 400ms var(--ease), color 400ms var(--ease);
+        }
+        .mobile-menu a:hover { background-color: var(--hover-fill); color: var(--text); }
+        .mobile-menu a.active { color: var(--text); }
+        .mobile-menu a.active::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            margin-right: 10px;
+            border-radius: 50%;
+            background-color: var(--accent-text);
+            vertical-align: middle;
+        }
+
+        /* =========================================================
+           玻璃面板
+           ========================================================= */
+        .glass {
+            position: relative;
+            border-radius: var(--radius-cards);
+            background-color: var(--glass-fill);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            backdrop-filter: blur(40px) saturate(180%);
+            padding: 32px;
+            transition: background-color 500ms var(--ease),
+                        border-color 500ms var(--ease),
+                        box-shadow 500ms var(--ease),
+                        transform 500ms var(--ease);
+        }
+        .glass.interactive:hover {
+            background-color: var(--glass-fill-hover);
+            border-color: var(--glass-border-hover);
+            box-shadow: var(--glass-shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .label {
+            font-size: var(--text-label);
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .muted { color: var(--muted); }
+
+        /* =========================================================
+           首屏
+           ========================================================= */
+        main { padding-top: 104px; padding-bottom: 96px; }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 32px;
+            align-items: end;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: var(--radius-pills);
+            border: 1px solid var(--border-soft);
+            background-color: var(--surface-1);
+            color: var(--muted);
+            font-size: var(--text-label);
+            font-weight: 500;
+            letter-spacing: 0.14em;
+        }
+        .eyebrow .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            box-shadow: 0 0 0 0 rgba(228, 184, 99, 0.55);
+            animation: pulse 3s var(--ease) infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(228, 184, 99, 0.45); }
+            70% { box-shadow: 0 0 0 10px rgba(228, 184, 99, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(228, 184, 99, 0); }
+        }
+
+        h1.display {
+            margin: 24px 0 0;
+            font-size: var(--text-display);
+            font-weight: 600;
+            line-height: 1.06;
+            letter-spacing: -0.025em;
+        }
+        .hero p.lede {
+            margin: 16px 0 0;
+            max-width: 34em;
+            font-size: var(--text-body-lg);
+            color: var(--muted);
+        }
+        .hero-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            color: var(--accent-text);
+            font-size: var(--text-body);
+            border-bottom: 1px solid rgba(228, 184, 99, 0.35);
+            padding-bottom: 3px;
+            transition: border-color 400ms var(--ease), gap 400ms var(--ease);
+        }
+        .hero-link:hover { border-color: var(--accent-text); gap: 12px; }
+
+        .countdown {
+            min-width: 260px;
+            padding: 28px 32px 30px;
+        }
+        .countdown .num {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .countdown .num strong {
+            font-size: clamp(48px, 7vw, 64px);
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: var(--accent-text);
+            font-variant-numeric: tabular-nums;
+        }
+        .countdown .num em {
+            font-style: normal;
+            font-size: var(--text-body);
+            color: var(--muted);
+            padding-bottom: 6px;
+        }
+        .countdown .exam-date {
+            margin-top: 14px;
+            font-size: var(--text-label);
+            letter-spacing: 0.08em;
+            color: var(--dim);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =========================================================
+           指标瓦片
+           ========================================================= */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 40px;
+        }
+        .tile {
+            padding: 24px;
+            border-radius: 16px;
+            background-color: var(--surface-2);
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--tile-shadow);
+            -webkit-backdrop-filter: blur(24px) saturate(170%);
+            backdrop-filter: blur(24px) saturate(170%);
+            transition: background-color 500ms var(--ease), border-color 500ms var(--ease), transform 500ms var(--ease);
+        }
+        .tile:hover {
+            background-color: var(--surface-3);
+            border-color: var(--border-mid);
+            transform: translateY(-2px);
+        }
+        .tile .value {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .tile .value b {
+            font-size: clamp(28px, 3vw, 40px);
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+        }
+        .tile .value span {
+            font-size: var(--text-label);
+            color: var(--dim);
+        }
+        .tile .value .stage-value {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            line-height: 1.4;
+        }
+
+        /* =========================================================
+           进度区
+           ========================================================= */
+        .grid-main {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .panel-head h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        .panel-head p {
+            margin: 6px 0 0;
+            font-size: var(--text-label);
+            color: var(--dim);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: var(--radius-pills);
+            border: 1px solid var(--border-soft);
+            background-color: var(--surface-1);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            color: var(--muted);
+        }
+        .badge.ahead {
+            border-color: rgba(228, 184, 99, 0.45);
+            color: var(--accent-text);
+            background-color: rgba(228, 184, 99, 0.10);
+        }
+        .badge.behind {
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+
+        .bar-row { margin-top: 28px; }
+        .bar-row:first-of-type { margin-top: 32px; }
+        .bar-meta {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+            font-size: var(--text-label);
+            color: var(--muted);
+        }
+        .bar-meta b {
+            font-weight: 500;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+        .track {
+            height: 8px;
+            border-radius: var(--radius-pills);
+            background-color: var(--track-bg);
+            box-shadow: var(--track-shadow);
+            overflow: hidden;
+        }
+        .track > i {
+            display: block;
+            height: 100%;
+            width: 0;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--bar-1), var(--bar-2));
+            transition: width 900ms var(--ease);
+        }
+        .track.gold > i {
+            background: linear-gradient(90deg, var(--bar-gold-1), var(--bar-gold-2));
+        }
+
+        .panel-foot {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            justify-content: space-between;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+            font-size: var(--text-label);
+            color: var(--dim);
+        }
+
+        /* =========================================================
+           区块标题
+           ========================================================= */
+        section.block { margin-top: 96px; }
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .section-head h2 {
+            margin: 0;
+            font-size: var(--text-heading);
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+        .section-head p {
+            margin: 10px 0 0;
+            font-size: var(--text-body);
+            color: var(--muted);
+        }
+
+        /* =========================================================
+           图表
+           ========================================================= */
+        .chart-card {
+            margin: 0;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+        }
+        .chart-card h3 {
+            margin: 0;
+            font-size: var(--text-body-lg);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        .chart-card figcaption p {
+            margin: 6px 0 0;
+            font-size: var(--text-label);
+            color: var(--dim);
+        }
+        .chart {
+            position: relative;
+            margin-top: 20px;
+        }
+        .chart svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+        .chart-tip {
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform: translate(-50%, -120%);
+            padding: 8px 12px;
+            border-radius: 12px;
+            background-color: var(--tip-bg);
+            border: 1px solid var(--tip-border);
+            color: var(--tip-text);
+            font-size: var(--text-label);
+            line-height: 1.55;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            box-shadow: 0 12px 28px rgba(3, 7, 18, 0.32);
+            transition: opacity 250ms var(--ease);
+            z-index: 4;
+        }
+        .chart-tip.on { opacity: 1; }
+        .chart-tip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+        .chart-note {
+            margin: 16px 0 0;
+            font-size: var(--text-label);
+            color: var(--dim);
+        }
+
+        /* =========================================================
+           热力图
+           ========================================================= */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+            font-size: var(--text-label);
+            color: var(--muted);
+        }
+        .legend span { display: inline-flex; align-items: center; gap: 8px; }
+
+        .heatmap { margin-top: 24px; padding: 24px 28px; }
+        .lane + .lane { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+        .lane-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px 16px;
+            margin-bottom: 8px;
+        }
+        .lane-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: var(--text-body);
+            font-weight: 500;
+        }
+        .lane-title em {
+            font-style: normal;
+            font-size: var(--text-label);
+            color: var(--dim);
+            letter-spacing: 0.02em;
+        }
+        .lane-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex: 0 0 auto;
+            background-color: var(--muted);
+            opacity: 0.55;
+        }
+        .lane-dot.now {
+            background-color: var(--accent);
+            opacity: 1;
+            box-shadow: 0 0 12px rgba(228, 184, 99, 0.6);
+        }
+        .lane-count {
+            font-size: var(--text-label);
+            color: var(--dim);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cells {
+            display: flex;
+            gap: 5px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-mid) transparent;
+        }
+        .cells::-webkit-scrollbar { height: 4px; }
+        .cells::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 99px; }
+
+        .week-cell {
+            flex: 0 0 auto;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            cursor: pointer;
+            color: var(--cell-text);
+            background-color: var(--cell-bg);
+            border: 1px solid var(--cell-border);
+            transition: transform 300ms var(--ease), background-color 300ms var(--ease),
+                        border-color 300ms var(--ease), color 300ms var(--ease), box-shadow 300ms var(--ease);
+        }
+        .week-cell:hover {
+            transform: translateY(-2px);
+            color: var(--text);
+            border-color: var(--border-strong);
+            box-shadow: var(--cell-shadow);
+        }
+        .week-done {
+            background-color: var(--cell-done-bg);
+            border-color: var(--cell-done-border);
+            color: var(--cell-done-text);
+        }
+        .week-active {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: var(--accent-ink);
+            box-shadow: 0 6px 20px rgba(228, 184, 99, 0.28);
+        }
+        .week-active:hover { color: var(--accent-ink); border-color: var(--accent); }
+        .week-overdue {
+            background-color: transparent;
+            border: 1px dashed rgba(228, 184, 99, 0.65);
+            color: var(--accent-text);
+        }
+        .week-cell.selected {
+            outline: 2px solid var(--cell-selected-ring);
+            outline-offset: 2px;
+        }
+        .legend-cell {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+        .placeholder {
+            margin: 0;
+            font-size: var(--text-body);
+            color: var(--muted);
+        }
+
+        /* 周详情 */
+        .detail { margin-top: 24px; padding: 32px; }
+        .detail-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .detail-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+            font-size: var(--text-subheading);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        .detail-sub {
+            margin: 8px 0 0;
+            font-size: var(--text-label);
+            color: var(--dim);
+        }
+        .detail-side {
+            text-align: right;
+            font-size: var(--text-label);
+            color: var(--muted);
+            line-height: 1.9;
+        }
+        .detail-side b { color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+        .tasks {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 28px;
+        }
+        .task {
+            padding: 18px 20px;
+            border-radius: 16px;
+            background-color: var(--surface-1);
+            border: 1px solid var(--border-soft);
+            transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
+        }
+        .task:hover { background-color: var(--surface-3); border-color: var(--border-mid); }
+        .task.off { opacity: 0.5; }
+        .task .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+        }
+        .task .tag::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: currentColor;
+        }
+        .task.off .tag::before { background-color: var(--dim); }
+        .task p {
+            margin: 10px 0 0;
+            font-size: var(--text-body);
+            line-height: 1.65;
+            color: var(--text);
+        }
+        .task.off p { color: var(--muted); }
+
+        .note {
+            margin: 24px 0 0;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+            font-size: var(--text-body);
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* =========================================================
+           阶段卡片
+           ========================================================= */
+        .stages {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 32px;
+        }
+        .stage-card { padding: 24px; border-radius: 20px; }
+        .stage-card.now {
+            border-color: rgba(228, 184, 99, 0.42);
+            background-color: var(--surface-3);
+        }
+        .stage-card .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .stage-card .name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: var(--text-body);
+            font-weight: 500;
+            letter-spacing: -0.005em;
+        }
+        .stage-card .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--muted);
+            opacity: 0.7;
+        }
+        .stage-card.now .dot {
+            background-color: var(--accent);
+            opacity: 1;
+            box-shadow: 0 0 10px rgba(228, 184, 99, 0.6);
+        }
+        .stage-card .now-tag {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--accent-text);
+            border: 1px solid rgba(228, 184, 99, 0.4);
+            border-radius: var(--radius-pills);
+            padding: 2px 8px;
+        }
+        .stage-card .range {
+            margin: 10px 0 0;
+            font-size: var(--text-label);
+            color: var(--dim);
+            font-variant-numeric: tabular-nums;
+        }
+        .stage-card .track { margin-top: 18px; }
+        .stage-card .pct-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: var(--text-label);
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =========================================================
+           错误提示
+           ========================================================= */
+        .alert {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 24px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(228, 184, 99, 0.4);
+            background-color: rgba(228, 184, 99, 0.10);
+            color: var(--accent-text);
+            font-size: var(--text-body);
+        }
+        .alert[hidden] { display: none; }
+        .alert svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+        /* =========================================================
+           页脚
+           ========================================================= */
+        footer {
+            position: relative;
+            z-index: 1;
+            margin-top: 96px;
+            background-color: var(--footer-bg);
+            border-top: 1px solid var(--line);
+        }
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 72px 24px 40px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1.2fr;
+            gap: 48px;
+        }
+        footer h3 {
+            margin: 0 0 16px;
+            font-size: var(--text-label);
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--dim);
+        }
+        footer .brand-lg {
+            font-size: var(--text-subheading);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        footer p.quote {
+            margin: 12px 0 0;
+            font-size: var(--text-body);
+            line-height: 1.75;
+            color: var(--muted);
+        }
+        footer ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: var(--text-body);
+        }
+        footer ul a, footer ul span {
+            color: var(--muted);
+            transition: color 350ms var(--ease);
+        }
+        footer ul a:hover { color: var(--text); }
+        footer ul a.active { color: var(--accent-text); }
+        .footer-bottom {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px 24px;
+            font-size: var(--text-label);
+            color: var(--dim);
+        }
+        .footer-bottom b {
+            color: var(--text);
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =========================================================
+           响应式
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+            .grid-main { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (max-width: 860px) {
+            .nav-links, .nav-actions .cta { display: none; }
+            .menu-btn { display: inline-flex; }
+            .hero { grid-template-columns: minmax(0, 1fr); }
+            .countdown { width: 100%; }
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .grid-main { grid-template-columns: minmax(0, 1fr); }
+            .tasks { grid-template-columns: minmax(0, 1fr); }
+            main { padding-top: 96px; }
+            section.block { margin-top: 72px; }
+        }
+
+        @media (max-width: 560px) {
+            .wrap { padding: 0 16px; }
+            .glass, .heatmap, .detail, .chart-card { padding: 24px; }
+            .stages { grid-template-columns: minmax(0, 1fr); }
+            .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+            .detail-side { text-align: left; }
+            .eyebrow { letter-spacing: 0.1em; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient" aria-hidden="true"></div>
+
+    <!-- 导航 -->
+    <nav class="nav" id="navbar">
+        <div class="nav-inner">
+            <a class="brand" href="/">Craig<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="/#home">Home</a>
+                <a href="/#about">About Me</a>
+                <a href="/#blog">My Blog</a>
+                <a href="/#gallery">Gallery</a>
+                <a href="/#contact">Contact</a>
+                <a href="/study2.html" class="active" aria-current="page">学习进度</a>
+            </div>
+
+            <div class="nav-actions">
+                <a class="cta" href="#heatmap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    查看本周
+                </a>
+                <button class="menu-btn" id="menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="/#home">Home</a>
+        <a href="/#about">About Me</a>
+        <a href="/#blog">My Blog</a>
+        <a href="/#gallery">Gallery</a>
+        <a href="/#contact">Contact</a>
+        <a href="/study2.html" class="active" aria-current="page">学习进度</a>
+    </div>
+
+    <main>
+        <div class="wrap">
+            <!-- 首屏 -->
+            <section class="hero" aria-labelledby="page-title">
+                <div>
+                    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>猜猜 Craig 在干嘛</span>
+                    <h1 class="display" id="page-title">考研复习进度</h1>
+                    <p class="lede">Craig 在背后疯狂赶进度中。没回消息就是学疯了。</p>
+                    <a class="hero-link" href="#heatmap">查看第 <span id="hero-week">--</span> 周的任务
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+
+                <div class="glass countdown">
+                    <div class="label">距离初试 · 2028 届</div>
+                    <div class="num">
+                        <strong id="days-to-exam">--</strong>
+                        <em>天</em>
+                    </div>
+                    <div class="exam-date" id="exam-date">2027-12-18</div>
+                </div>
+            </section>
+
+            <div class="alert" id="load-error" role="status" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+                计划数据加载失败，页面展示为空白状态，请刷新重试。
+            </div>
+
+            <!-- 指标 -->
+            <section class="stats" aria-label="关键指标">
+                <div class="tile">
+                    <div class="label">当前周</div>
+                    <div class="value"><b id="stat-week">--</b><span>/ 62 周</span></div>
+                </div>
+                <div class="tile">
+                    <div class="label">已完成</div>
+                    <div class="value"><b id="stat-done">--</b><span>周</span></div>
+                </div>
+                <div class="tile">
+                    <div class="label">累计学习</div>
+                    <div class="value"><b id="stat-hours">--</b><span>小时</span></div>
+                </div>
+                <div class="tile">
+                    <div class="label">所处阶段</div>
+                    <div class="value"><span class="stage-value" id="stat-stage">--</span></div>
+                </div>
+            </section>
+
+            <!-- 计划进度 + 当前阶段 -->
+            <section class="grid-main">
+                <div class="glass">
+                    <div class="panel-head">
+                        <div>
+                            <h2>计划进度</h2>
+                            <p>408 真好，推荐大家考（bushi）</p>
+                        </div>
+                        <span class="badge" id="pace-badge">--</span>
+                    </div>
+
+                    <div class="bar-row">
+                        <div class="bar-meta"><span>时间线</span><b id="time-progress-label">--</b></div>
+                        <div class="track"><i id="time-progress-bar"></i></div>
+                    </div>
+
+                    <div class="bar-row">
+                        <div class="bar-meta"><span>任务线</span><b id="done-progress-label">--</b></div>
+                        <div class="track gold"><i id="done-progress-bar"></i></div>
+                    </div>
+
+                    <div class="panel-foot">
+                        <span id="plan-range">--</span>
+                        <span>更新于 <span id="updated-at">--</span></span>
+                    </div>
+                </div>
+
+                <figure class="glass chart-card">
+                    <figcaption>
+                        <h3>累计学习时长</h3>
+                        <p>按周累加，虚线为尚未产生的时长。</p>
+                    </figcaption>
+                    <div class="chart" id="hours-chart"></div>
+                </figure>
+            </section>
+
+            <!-- 周热力图 -->
+            <section class="block" id="heatmap" aria-labelledby="heatmap-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="heatmap-title">周热力图</h2>
+                        <p>这周 Craig 都干嘛了呀，也不回我消息。</p>
+                    </div>
+                    <div class="legend" aria-hidden="true">
+                        <span><span class="week-cell legend-cell week-done"></span>已完成</span>
+                        <span><span class="week-cell legend-cell week-active"></span>进行中</span>
+                        <span><span class="week-cell legend-cell week-overdue"></span>待补回</span>
+                        <span><span class="week-cell legend-cell"></span>未开始</span>
+                    </div>
+                </div>
+
+                <div class="glass heatmap">
+                    <div id="heatmap-lanes"><p class="placeholder">正在读取 62 周计划…</p></div>
+                </div>
+
+                <div class="glass detail" id="week-detail">
+                    <div class="detail-head">
+                        <div>
+                            <h3 class="detail-title">
+                                <span id="detail-week-title">第 -- 周</span>
+                                <span class="badge" id="detail-status">--</span>
+                            </h3>
+                            <p class="detail-sub" id="detail-week-range">--</p>
+                        </div>
+                        <div class="detail-side">
+                            <div>已投入 <b id="detail-hours">--</b> 小时</div>
+                            <div>建议 <b id="detail-daily">--</b></div>
+                        </div>
+                    </div>
+                    <div class="tasks" id="detail-tasks"></div>
+                    <p class="note" id="detail-note"></p>
+                </div>
+            </section>
+
+            <!-- 五阶段 -->
+            <section class="block" aria-labelledby="stages-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="stages-title">五阶段进度</h2>
+                        <p>第 1 - 62 周，从筑基到冲刺。</p>
+                    </div>
+                </div>
+                <div class="stages" id="stages-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand-lg">Craig<span style="color:var(--accent-text)">.</span></div>
+                    <p class="quote">希望处决我的那天，很多人来看热闹，向我发出仇恨的叫喊声。</p>
+                </div>
+                <div>
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="/#home">Home</a></li>
+                        <li><a href="/#about">About Me</a></li>
+                        <li><a href="/#blog">My Blog</a></li>
+                        <li><a href="/#gallery">Gallery</a></li>
+                        <li><a href="/#contact">Contact</a></li>
+                        <li><a href="/study2.html" class="active">学习进度</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>联系方式</h3>
+                    <ul>
+                        <li><a href="mailto:lmy1828000@outlook.com">lmy1828000@outlook.com</a></li>
+                        <li><span>人民大街 3388 号，南关区，长春，中国</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Craig All Rights Reserved · 尽我所能，敬我所不能</span>
+                <span>本页访问 <b id="busuanzi_value_page_pv">-</b> 次 · 距初试 <b id="footer-countdown">-</b> 天</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 访问统计（不蒜子，按页面独立计数） -->
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+    <script>
+        /* ============================================================
+           配置
+           ============================================================ */
+        const CONFIG = { dataUrl: '/data/study-progress.json' };
+        const FALLBACK_EXAM = '2027-12-18';
+        const TASK_META = [
+            { key: 'math', label: '数学二' },
+            { key: 'english', label: '英语一' },
+            { key: 'cs408', label: '408' },
+            { key: 'politics', label: '思想政治' }
+        ];
+
+        let PLAN = null;
+        let TODAY = todayLocal();
+
+        /* ---------- 工具 ---------- */
+        function parseDate(str) {
+            const p = String(str).split('-').map(Number);
+            return new Date(p[0], p[1] - 1, p[2]);
+        }
+        function todayLocal() {
+            const n = new Date();
+            return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+        }
+        function pad(n) { return String(n).padStart(2, '0'); }
+        function fmtDate(d) { return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()); }
+        function fmtRange(start, end) {
+            const s = parseDate(start), e = parseDate(end);
+            return s.getFullYear() === e.getFullYear()
+                ? s.getFullYear() + '.' + pad(s.getMonth() + 1) + '.' + pad(s.getDate()) + ' — ' + pad(e.getMonth() + 1) + '.' + pad(e.getDate())
+                : fmtDate(s) + ' — ' + fmtDate(e);
+        }
+        function formatHours(v) {
+            const n = Number(v) || 0;
+            return Number.isInteger(n) ? String(n) : n.toFixed(1);
+        }
+        function countdownDays(examDateStr) {
+            const target = new Date(examDateStr + 'T00:00:00+08:00');
+            const diff = target.getTime() - Date.now();
+            return diff > 0 ? Math.ceil(diff / 86400000) : 0;
+        }
+        function esc(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        /* ---------- 周状态 ---------- */
+        function currentWeekNumber(data) {
+            const found = data.weeks.find(w => parseDate(w.start) <= TODAY && TODAY <= parseDate(w.end));
+            if (found) return found.week;
+            if (TODAY < parseDate(data.weeks[0].start)) return data.weeks[0].week;
+            return data.weeks[data.weeks.length - 1].week;
+        }
+        function displayStatus(w) {
+            if (w.status === '已完成') return '已完成';
+            if (parseDate(w.end) < TODAY) return '待补';
+            if (w.status === '进行中') return '进行中';
+            return '未开始';
+        }
+        function weekClass(w, currentWeek) {
+            const st = displayStatus(w);
+            if (st === '已完成') return 'week-done';
+            if (st === '待补') return 'week-overdue';
+            if (w.week === currentWeek || st === '进行中') return 'week-active';
+            return '';
+        }
+
+        /* ---------- 加载 ---------- */
+        async function loadPlan() {
+            try {
+                const res = await fetch(CONFIG.dataUrl, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return await res.json();
+            } catch (err) {
+                console.warn('计划数据加载失败：', err);
+                document.getElementById('load-error').hidden = false;
+                document.getElementById('heatmap-lanes').innerHTML =
+                    '<p class="placeholder">周视图需要计划数据，当前未能载入。</p>';
+                return null;
+            }
+        }
+
+        /* ---------- 渲染 ---------- */
+        function render(data) {
+            PLAN = data;
+            TODAY = todayLocal();
+
+            const weeks = data.weeks;
+            const totalWeeks = data.totalWeeks || weeks.length;
+            const currentWeek = currentWeekNumber(data);
+            const currentWeekData = weeks.find(w => w.week === currentWeek) || weeks[0];
+            const completed = weeks.filter(w => w.status === '已完成').length;
+            const totalHours = weeks.reduce((sum, w) => sum + (Number(w.hours) || 0), 0);
+            const stages = data.stages || [];
+            const currentStage = stages.find(s => s.id === currentWeekData.stage) || stages[0];
+            const examDate = data.examDate || FALLBACK_EXAM;
+
+            document.getElementById('exam-date').textContent = examDate;
+            updateCountdown(examDate);
+
+            // 指标
+            document.getElementById('stat-week').textContent = currentWeek;
+            document.getElementById('stat-done').textContent = completed;
+            document.getElementById('stat-hours').textContent = formatHours(totalHours);
+            document.getElementById('stat-stage').textContent =
+                currentStage ? '第' + currentStage.id + '阶段 · ' + currentStage.short : '--';
+            document.getElementById('hero-week').textContent = currentWeek;
+
+            // 计划进度
+            const timePct = Math.round((currentWeek / totalWeeks) * 100);
+            const donePct = Math.round((completed / totalWeeks) * 100);
+            document.getElementById('time-progress-label').textContent =
+                '第 ' + currentWeek + ' / ' + totalWeeks + ' 周 · ' + timePct + '%';
+            document.getElementById('done-progress-label').textContent =
+                completed + ' / ' + totalWeeks + ' 周 · ' + donePct + '%';
+            document.getElementById('time-progress-bar').dataset.width = timePct;
+            document.getElementById('done-progress-bar').dataset.width = donePct;
+            document.getElementById('plan-range').textContent =
+                '计划周期 ' + fmtRange(data.planStart, data.planEnd);
+
+            // 进度对比
+            const expected = Math.max(0, currentWeek - 1);
+            const diff = completed - expected;
+            const badge = document.getElementById('pace-badge');
+            badge.classList.remove('ahead', 'behind');
+            if (diff >= 0) {
+                badge.textContent = diff === 0 ? '与计划同步' : '领先 ' + diff + ' 周';
+                badge.classList.add('ahead');
+            } else {
+                badge.textContent = '落后 ' + Math.abs(diff) + ' 周';
+                badge.classList.add('behind');
+            }
+
+            // 更新时间
+            let updatedText = '--';
+            if (data.updatedAt) {
+                const dt = new Date(data.updatedAt);
+                if (!isNaN(dt.getTime())) {
+                    updatedText = dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate()) +
+                                  ' ' + pad(dt.getHours()) + ':' + pad(dt.getMinutes());
+                } else {
+                    updatedText = data.updatedAt;
+                }
+            }
+            document.getElementById('updated-at').textContent = updatedText;
+
+            // 热力图泳道
+            const lanes = document.getElementById('heatmap-lanes');
+            lanes.innerHTML = stages.map(stage => {
+                const stageWeeks = weeks.filter(w => w.stage === stage.id);
+                const stageDone = stageWeeks.filter(w => w.status === '已完成').length;
+                const isNow = currentStage && stage.id === currentStage.id;
+                const cells = stageWeeks.map(w => {
+                    const st = displayStatus(w);
+                    const cls = weekClass(w, currentWeek);
+                    return '<button type="button" class="week-cell ' + cls + '" data-week="' + w.week + '"' +
+                        ' title="第' + w.week + '周 · ' + fmtRange(w.start, w.end) + ' · ' + st +
+                        (w.hours ? ' · ' + formatHours(w.hours) + 'h' : '') + '"' +
+                        ' aria-label="查看第 ' + w.week + ' 周的安排" aria-pressed="false">' + w.week + '</button>';
+                }).join('');
+
+                return '<div class="lane">' +
+                    '<div class="lane-head">' +
+                        '<div class="lane-title">' +
+                            '<span class="lane-dot' + (isNow ? ' now' : '') + '" aria-hidden="true"></span>' +
+                            '第' + stage.id + '阶段 · ' + esc(stage.short) +
+                            '<em>第 ' + stage.startWeek + '-' + stage.endWeek + ' 周</em>' +
+                        '</div>' +
+                        '<span class="lane-count">' + stageDone + ' / ' + stageWeeks.length + ' 周</span>' +
+                    '</div>' +
+                    '<div class="cells">' + cells + '</div>' +
+                '</div>';
+            }).join('');
+
+            lanes.querySelectorAll('.week-cell').forEach(btn => {
+                btn.addEventListener('click', () => selectWeek(Number(btn.dataset.week)));
+            });
+
+            // 五阶段卡片
+            const stagesGrid = document.getElementById('stages-grid');
+            stagesGrid.innerHTML = stages.map(stage => {
+                const stageWeeks = weeks.filter(w => w.stage === stage.id);
+                const stageDone = stageWeeks.filter(w => w.status === '已完成').length;
+                const pct = stageWeeks.length ? Math.round((stageDone / stageWeeks.length) * 100) : 0;
+                const isNow = currentStage && stage.id === currentStage.id;
+                return '<article class="glass interactive stage-card' + (isNow ? ' now' : '') + '">' +
+                    '<div class="top">' +
+                        '<div class="name"><span class="dot" aria-hidden="true"></span>第' + stage.id + '阶段 · ' + esc(stage.short) + '</div>' +
+                        (isNow ? '<span class="now-tag">当前</span>' : '') +
+                    '</div>' +
+                    '<p class="range">第 ' + stage.startWeek + '-' + stage.endWeek + ' 周 · ' + fmtRange(stage.startDate, stage.endDate) + '</p>' +
+                    '<div class="track' + (isNow ? ' gold' : '') + '"><i data-width="' + pct + '"></i></div>' +
+                    '<div class="pct-row"><span>' + stageDone + ' / ' + stageWeeks.length + ' 周</span><span>' + pct + '%</span></div>' +
+                '</article>';
+            }).join('');
+
+            renderHoursChart(weeks, totalWeeks, currentWeek);
+
+            selectWeek(currentWeek);
+            animateBars();
+        }
+
+        /* ---------- 图表：累计学习时长 ---------- */
+        function renderHoursChart(weeks, totalWeeks, currentWeek) {
+            const host = document.getElementById('hours-chart');
+            if (!host) return;
+
+            let cumulative = 0;
+            const weeklyHours = [];
+            const series = [];
+            let lastActive = 0;
+            weeks.forEach((w, i) => {
+                const h = Number(w.hours) || 0;
+                weeklyHours.push(h);
+                cumulative += h;
+                series.push(cumulative);
+                if (h > 0) lastActive = i;
+            });
+
+            const W = 560, H = 230;
+            const P = { l: 42, r: 12, t: 16, b: 30 };
+            const plotW = W - P.l - P.r;
+            const plotH = H - P.t - P.b;
+            const n = series.length;
+            const maxVal = series[n - 1] || 0;
+            const niceMax = Math.max(20, Math.ceil(maxVal / 20) * 20);
+            const stepX = n > 1 ? plotW / (n - 1) : 0;
+            const x = i => P.l + i * stepX;
+            const y = v => P.t + plotH - (v / niceMax) * plotH;
+
+            const pts = series.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1));
+            const solid = 'M ' + pts.slice(0, lastActive + 1).join(' L ');
+            const flatTail = 'M ' + pts[lastActive] + ' L ' + pts[n - 1];
+            const area = 'M ' + x(0).toFixed(1) + ',' + (P.t + plotH).toFixed(1) +
+                         ' L ' + pts.slice(0, lastActive + 1).join(' L ') +
+                         ' L ' + x(lastActive).toFixed(1) + ',' + (P.t + plotH).toFixed(1) + ' Z';
+
+            const gridVals = [0, niceMax / 2, niceMax];
+            const grid = gridVals.map(v => {
+                const gy = y(v).toFixed(1);
+                return '<line x1="' + P.l + '" y1="' + gy + '" x2="' + (P.l + plotW) + '" y2="' + gy +
+                       '" stroke="var(--chart-grid)" stroke-width="1"/>' +
+                       '<text x="' + (P.l - 10) + '" y="' + (Number(gy) + 4) + '" text-anchor="end" ' +
+                       'fill="var(--chart-axis)" font-size="11">' + formatHours(v) + 'h</text>';
+            }).join('');
+
+            const xTicks = [0, 10, 20, 30, 40, 50, n - 1].filter((v, i, arr) => v < n && arr.indexOf(v) === i);
+            const xLabels = xTicks.map(i => {
+                const anchor = i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle');
+                return '<text x="' + x(i).toFixed(1) + '" y="' + (P.t + plotH + 22) + '" text-anchor="' + anchor + '" ' +
+                    'fill="var(--chart-axis)" font-size="11">第' + (i + 1) + '周</text>';
+            }).join('');
+
+            const curIdx = Math.min(n - 1, Math.max(0, currentWeek - 1));
+            const marker =
+                '<line x1="' + x(curIdx).toFixed(1) + '" y1="' + P.t + '" x2="' + x(curIdx).toFixed(1) +
+                '" y2="' + (P.t + plotH) + '" stroke="var(--chart-current)" stroke-width="1" stroke-dasharray="3 5" opacity="0.55"/>' +
+                '<circle cx="' + x(curIdx).toFixed(1) + '" cy="' + y(series[curIdx]).toFixed(1) +
+                '" r="5.5" fill="var(--chart-current)" stroke="var(--page)" stroke-width="2"/>';
+
+            const hotspots = series.map((v, i) => {
+                const w = n > 1 ? stepX : plotW;
+                return '<rect x="' + (x(i) - w / 2).toFixed(1) + '" y="' + P.t + '" width="' + w.toFixed(1) +
+                       '" height="' + plotH + '" fill="transparent" data-i="' + i + '">' +
+                       '<title>第 ' + (i + 1) + ' 周 · 累计 ' + formatHours(v) + ' 小时 · 当周 ' +
+                       formatHours(weeklyHours[i]) + ' 小时</title></rect>';
+            }).join('');
+
+            host.innerHTML =
+                '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" ' +
+                'aria-label="累计学习时长折线图：截至第 ' + currentWeek + ' 周累计 ' + formatHours(maxVal) + ' 小时">' +
+                    '<defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">' +
+                        '<stop offset="0%" stop-color="var(--chart-area-from)"/>' +
+                        '<stop offset="100%" stop-color="var(--chart-area-to)"/>' +
+                    '</linearGradient></defs>' +
+                    grid +
+                    '<path d="' + area + '" fill="url(#areaFill)"/>' +
+                    '<path d="' + solid + '" fill="none" stroke="var(--chart-line)" stroke-width="2" ' +
+                        'stroke-linecap="round" stroke-linejoin="round"/>' +
+                    '<path d="' + flatTail + '" fill="none" stroke="var(--chart-axis)" stroke-width="1.5" ' +
+                        'stroke-dasharray="4 6" stroke-linecap="round"/>' +
+                    marker +
+                    xLabels +
+                    hotspots +
+                '</svg>' +
+                '<div class="chart-tip" id="hours-tip"></div>' +
+                '<p class="chart-note">当前为第 ' + currentWeek + ' 周，已累计 ' + formatHours(series[curIdx]) + ' 小时。</p>';
+
+            const svg = host.querySelector('svg');
+            const tip = host.querySelector('#hours-tip');
+            host.querySelectorAll('rect[data-i]').forEach(rect => {
+                rect.addEventListener('pointerenter', () => {
+                    const i = Number(rect.dataset.i);
+                    const box = svg.getBoundingClientRect();
+                    tip.innerHTML = '第 <b>' + (i + 1) + '</b> 周 · 累计 <b>' + formatHours(series[i]) +
+                                    '</b> h · 当周 <b>' + formatHours(weeklyHours[i]) + '</b> h';
+                    tip.style.left = (x(i) / W) * box.width + 'px';
+                    tip.style.top = (y(series[i]) / H) * box.height + 'px';
+                    tip.classList.add('on');
+                });
+                rect.addEventListener('pointerleave', () => tip.classList.remove('on'));
+            });
+        }
+
+        function animateBars() {
+            requestAnimationFrame(() => {
+                document.querySelectorAll('.track > i').forEach(bar => {
+                    const w = bar.dataset.width != null ? bar.dataset.width : bar.getAttribute('data-width');
+                    if (w != null) bar.style.width = w + '%';
+                    if (bar.dataset.width != null) delete bar.dataset.width;
+                });
+            });
+        }
+
+        function selectWeek(weekNum) {
+            if (!PLAN) return;
+            const w = PLAN.weeks.find(item => item.week === weekNum);
+            if (!w) return;
+            const stage = PLAN.stages.find(s => s.id === w.stage);
+            const status = displayStatus(w);
+
+            document.querySelectorAll('#heatmap-lanes .week-cell').forEach(cell => {
+                const isSelected = Number(cell.dataset.week) === weekNum;
+                cell.classList.toggle('selected', isSelected);
+                cell.setAttribute('aria-pressed', String(isSelected));
+            });
+
+            document.getElementById('detail-week-title').textContent = '第 ' + w.week + ' 周';
+            document.getElementById('detail-status').textContent = status;
+            document.getElementById('detail-week-range').textContent =
+                fmtRange(w.start, w.end) + ' · 第' + w.stage + '阶段 · ' + (stage ? stage.short : '');
+            document.getElementById('detail-hours').textContent = formatHours(w.hours);
+            document.getElementById('detail-daily').textContent = w.dailyHours || '--';
+            document.getElementById('detail-note').textContent =
+                w.note ? '复盘：' + w.note : '这一周还没有写复盘备注。';
+
+            document.getElementById('detail-tasks').innerHTML = TASK_META.map(meta => {
+                const value = w.tasks ? w.tasks[meta.key] : '';
+                const off = !value || value.indexOf('暂不启动') !== -1;
+                return '<div class="task' + (off ? ' off' : '') + '">' +
+                    '<span class="tag">' + meta.label + '</span>' +
+                    '<p>' + esc(value || '本周暂无安排') + '</p>' +
+                '</div>';
+            }).join('');
+        }
+
+        /* ---------- 交互 ---------- */
+        function initNav() {
+            const navbar = document.getElementById('navbar');
+            const toggle = document.getElementById('menu-toggle');
+            const menu = document.getElementById('mobile-menu');
+
+            if (toggle && menu) {
+                toggle.addEventListener('click', () => {
+                    const open = menu.hidden;
+                    menu.hidden = !open;
+                    toggle.setAttribute('aria-expanded', String(open));
+                    toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+                });
+                menu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        menu.hidden = true;
+                        toggle.setAttribute('aria-expanded', 'false');
+                    });
+                });
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape' && !menu.hidden) {
+                        menu.hidden = true;
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.focus();
+                    }
+                });
+            }
+
+            const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        }
+
+        function updateCountdown(examDate) {
+            const days = countdownDays(examDate || FALLBACK_EXAM);
+            document.getElementById('days-to-exam').textContent = days;
+            document.getElementById('footer-countdown').textContent = days;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            initNav();
+            updateCountdown();
+            setInterval(() => updateCountdown((PLAN && PLAN.examDate) || FALLBACK_EXAM), 60000);
+            const data = await loadPlan();
+            if (data) render(data);
+        });
+    </script>
+</body>
+</html>
